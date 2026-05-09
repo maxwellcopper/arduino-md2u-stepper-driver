@@ -6,19 +6,19 @@
 //PAKE 1 Pulse Input method -> 1P/2P set ON
 #define CW_PIN  A1
 #define DIR_PIN A2 //CCW PIN, in 1 pulse method
-#define HOLD_OFF  A3
+#define ENABLE_PIN  A3 //in tb6600 enable pin 
 
 #define STEP_ANGLE    1.8f 
-#define RESOLUTION    20 //OFF OFF OFF -> check ms1 ms2 ms3 selection 
+#define RESOLUTION    1 //OFF OFF OFF -> check ms1 ms2 ms3 selection 
 #define SET_STEP_ANGLE  STEP_ANGLE/RESOLUTION
 #define STEP_PER_REV  360/(STEP_ANGLE/RESOLUTION)
 /*
-set step angle = 1.8/10 = 0.18 degree per step
+set step angle = 1.8/10 = 0.18 degree per step (misal step angle = 10)
 step per revolution = 360 / 0.18 = 2000 step per revolution
 jadi... untuk mencapai satu putaran dibutuhkan 2000 step atau 2000 pulse
 */
 //maximum speed based on minimum period 
-#define MINIMUM_PERIOD    45 //res 20 (in uS)
+#define MINIMUM_PERIOD    1400 //res 20 (in uS)
 
 #define FORWARD   LOW
 #define REVERSE   HIGH
@@ -34,20 +34,21 @@ void setup() {
   Serial.begin(115200);
   pinMode(CW_PIN, OUTPUT);
   pinMode(DIR_PIN, OUTPUT);
-  pinMode(HOLD_OFF, OUTPUT);
+  pinMode(ENABLE_PIN, OUTPUT);
   pinMode(LED_BUILTIN, OUTPUT);
   Serial.print("step/rev : "); Serial.println(STEP_PER_REV, 1);
   
-  analogWrite(HOLD_OFF, LOW); //release locking torque when off >> bisa diputer manual 
+  analogWrite(ENABLE_PIN, HIGH); //release locking torque when off >> bisa diputer manual 
   analogWrite(DIR_PIN, LOW);
   analogWrite(CW_PIN, LOW);
 
 }
 
+
 void loop() {
   // put your main code here, to run repeatedly:
   move(FORWARD, 100, FULL); //puter kanan, speed 100%, 1 putaran full 
-  delay(1000);
+  delay(2000);
   
 
   int tempSpeed = 100;
